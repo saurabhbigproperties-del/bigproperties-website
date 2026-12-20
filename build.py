@@ -75,6 +75,8 @@ SERVICES = [
 ]
 
 def esc(s): return html.escape(s, quote=True)
+def U(pid, w=1600): return f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=75"
+IMG_MEET="1714974528348-de4b304b5011"; IMG_HAND="1521791136064-7986c2920216"; IMG_KEYS="1733244766159-f58f4184fd38"; IMG_DEAL="1758599543152-a73184816eba"
 
 # ---------- SVG art (original illustrations, no builder images) ----------
 def art(p, w=640, h=360, ident=""):
@@ -238,7 +240,7 @@ def footer(root):
 <li><a href="{IG}" rel="noopener">Instagram @bigproperties.gurgaon</a></li>
 <li>{esc(ADDR)}</li></ul></div>
 </div>
-<div class="base"><span>© <span data-year>2026</span> BIG PROPERTIES · A unit of Star Shape &amp; Structure Pvt. Ltd.</span><span>Project details are indicative; please verify with the developer and Haryana RERA before booking.</span></div>
+<div class="base"><span>© <span data-year>2026</span> BIG PROPERTIES · A unit of Star Shape &amp; Structure Pvt. Ltd.</span><span>Lifestyle photos: Unsplash. Project details are indicative; please verify with the developer and Haryana RERA before booking.</span></div>
 </div></footer>
 <div class="float">
 <a class="wa" href="https://wa.me/{WA}?text={esc('Hello BIG PROPERTIES, I would like to know more.').replace(' ','%20')}" aria-label="Chat on WhatsApp">{ICON_WA}</a>
@@ -283,14 +285,13 @@ def index():
                 "BIG PROPERTIES, Gurugram: trusted advice for buying, selling, renting and investing in New Gurgaon — Godrej Air, Smartworld Gems, SS Cendana, Krisumi, Ashiana Amarah, M3M Golf Hills.", "", root) + f'''
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <main>
-<section class="hero" aria-labelledby="hero-h"><div class="wrap">
-<div>
+<section class="photo-hero" aria-labelledby="hero-h" style="--img:url('{U(IMG_MEET)}')"><div class="wrap">
+<div class="ph-copy">
 <h1 id="hero-h">New Gurgaon,<br><span>advised with care.</span></h1>
-<p class="lead">Buy, sell, rent or invest with a local advisor who has worked these sectors for over 15 years — honest pricing, verified homes and one person with you from the first call to registration.</p>
+<p class="lead">Buy, sell, rent or invest with a local advisor who has worked these sectors for over 15 years — honest pricing, verified homes and one person with you from the first coffee to the final handshake.</p>
 <div class="actions"><a class="btn btn-gold" href="#contact">Book a free consultation</a><a class="btn btn-line" href="#projects">Explore projects</a></div>
 <div class="trust"><span><b>15+ years</b> in New Gurgaon</span><span><b>DLF · Emaar · M3M · Godrej · Sobha</b> and more</span><span><b>Resale, new booking &amp; leasing</b></span></div>
 </div>
-<figure class="hero-map">{MAP}<figcaption>Featured projects across New Gurgaon — tap a project. Schematic, not to scale.</figcaption></figure>
 </div></section>
 
 <section id="services" aria-labelledby="svc-h"><div class="wrap">
@@ -298,9 +299,28 @@ def index():
 <div class="grid3">{svc}</div>
 </div></section>
 
+<section class="deal" aria-labelledby="deal-h"><div class="wrap deal-grid">
+<figure class="deal-img"><img src="{U(IMG_HAND,1200)}" alt="Two people shaking hands after closing a property deal" loading="lazy" width="1200" height="800"></figure>
+<div>
+<h2 id="deal-h">From the first conversation to a deal you feel good about</h2>
+<p class="lead">Most of our clients come back — for their next home, a rental or an investment. That happens only when the first deal is done right.</p>
+<ul class="promises">
+<li><b>Verified homes only</b><span>Every unit is checked with the owner before we show it to you.</span></li>
+<li><b>Real market price</b><span>We quote what flats actually sell for, not inflated asking prices.</span></li>
+<li><b>Paperwork handled</b><span>Agreements, loan coordination, registration and possession support.</span></li>
+</ul>
+<a class="btn btn-navy" href="#contact">Talk to Saurabh</a>
+</div>
+</div></section>
+
 <section id="projects" class="alt" aria-labelledby="pr-h"><div class="wrap">
 <div class="sec-head"><h2 id="pr-h">Featured projects</h2><p class="lead">Communities we know inside out — layouts, towers, resale prices and what each one is best for. Ask us for the live price list and available units.</p></div>
 <div class="grid3">{cards}</div>
+</div></section>
+
+<section class="where" aria-labelledby="wh-h"><div class="wrap grid2" style="align-items:center">
+<div><h2 id="wh-h">Where we work</h2><p class="lead">Dwarka Expressway, NH-48 and the sectors of New Gurgaon — from Sector 36A to Sector 93. We know the towers, the layouts and the real resale prices, society by society.</p><p>Tap a project on the map to see its details.</p></div>
+<figure class="hero-map">{MAP}<figcaption>Featured projects across New Gurgaon. Schematic, not to scale.</figcaption></figure>
 </div></section>
 
 <section id="about" aria-labelledby="ab-h"><div class="wrap grid2">
@@ -308,6 +328,7 @@ def index():
 <h2 id="ab-h">A wealth-building partner, not just a broker</h2>
 <p class="lead">BIG PROPERTIES is a real estate advisory firm in Vatika Sector 83, a unit of Star Shape &amp; Structure Pvt. Ltd. We work with reputed developers known for quality construction and timely delivery, and with hundreds of owners and families across New Gurgaon.</p>
 <p>Our aim is simple: to be the most trusted real estate consultant in New Gurgaon. That means telling you the real market price, showing you only verified homes, and staying with you long after the deal — for renewals, resale and your next investment.</p>
+<figure class="about-img"><img src="{U(IMG_DEAL,1200)}" alt="Advisor greeting a client outside a modern office building" loading="lazy" width="1200" height="800"></figure>
 <div class="founder"><div class="mono" aria-hidden="true">SS</div><div><b>Saurabh Shah</b><span>Founder &amp; Executive Director · 15+ years in New Gurgaon real estate</span></div></div>
 </div>
 <div>
@@ -324,6 +345,7 @@ def index():
 
 <section id="contact" class="alt" aria-labelledby="ct-h"><div class="wrap grid2">
 <div>
+<figure class="keys"><img src="{U(IMG_KEYS,1000)}" alt="Keys to a new home being handed over" loading="lazy" width="1000" height="667"><figcaption>Your keys, without the stress.</figcaption></figure>
 <h2 id="ct-h">Let's talk about your property</h2>
 <p class="lead">Call, WhatsApp or visit our office. Free consultation, no obligation.</p>
 <ul class="contact-list">
