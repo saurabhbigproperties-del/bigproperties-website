@@ -188,7 +188,7 @@ def head(title, desc, path, root):
 <meta property="og:image" content="{SITE}/assets/logo-sm.png">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="{root}assets/icon.png">
-<link rel="stylesheet" href="{root}assets/site.css?v=3">
+<link rel="stylesheet" href="{root}assets/site.css?v=4">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -251,6 +251,7 @@ def footer(root):
 var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 n&&n.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',function(){{n.classList.remove('open');b.setAttribute('aria-expanded','false')}})}});
+document.querySelectorAll('.gal-sec').forEach(function(g){{var t=g.querySelector('.gallery');if(!t)return;var st=function(d){{t.scrollBy({{left:d*t.clientWidth*0.8,behavior:'smooth'}})}};g.querySelector('.gprev').addEventListener('click',function(){{st(-1)}});g.querySelector('.gnext').addEventListener('click',function(){{st(1)}});t.addEventListener('keydown',function(e){{if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)}})}});
 var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 document.querySelectorAll('form[data-enquiry]').forEach(function(f){{
 f.addEventListener('submit',function(e){{e.preventDefault();
@@ -266,9 +267,14 @@ var u='https://wa.me/{WA}?text='+t,w=null;try{{w=window.open(u,'_blank','noopene
 </script>
 </body></html>'''
 
+def pc_art(p, root):
+    from projectdata import EXTRA
+    im = EXTRA[p["slug"]]["imgs"]
+    return f'<img src="{root}assets/projects/{p["slug"]}/{im[0]}" alt="{esc(p["name"])}" loading="lazy">' if im else art(p, ident="c")
+
 def pcard(p, root):
     return f'''<a class="pcard" href="{root}projects/{p["slug"]}.html">
-<div class="art">{art(p, ident="c")}</div>
+<div class="art">{pc_art(p, root)}</div>
 <div class="body"><div class="where">{p["sector"]} · {esc(p["builder"])}</div>
 <h3>{esc(p["name"])}</h3>
 <ul><li>{esc(p["facts"][2][1])}</li><li>{esc(p["facts"][3][0])}: {esc(p["facts"][3][1])}</li></ul>
@@ -361,44 +367,97 @@ def index():
 </main>
 ''' + footer(root)
 
+from projectdata import EXTRA
+
+def rupee(n): return "₹" + f"{n:,}".replace(",", ",")
+
 def project_page(p):
     root = "../"
+    x = EXTRA[p["slug"]]
+    base = f'{root}assets/projects/{p["slug"]}/'
     facts = "".join(f'<div><span>{esc(k)}</span><b>{esc(v)}</b></div>' for k, v in p["facts"])
-    cfg = "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td><a href="#enquire">Get price</a></td></tr>' for a, b in p["cfg"])
+    cfg = "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in x["examples"])
     amen = "".join(f"<li>{esc(a)}</li>" for a in p["amen"])
     loc = "".join(f"<li>{esc(a)}</li>" for a in p["loc"])
-    others = "".join(pcard(o, root) for o in PROJECTS if o["slug"] != p["slug"])[:]
-    area_note = "Ashiana quotes carpet area." if p["slug"] == "ashiana-amarah" else "Sizes are approximate super areas unless stated."
-    title = f'{p["name"]} {p["sector"]} Gurgaon — Price, Floor Plans & Available Units | BIG PROPERTIES'
-    desc = f'{p["name"]}, {p["sector"]} Gurugram by {p["builder"]}: {p["facts"][2][1]}. Get the latest price list, floor plans, resale and new-booking units from BIG PROPERTIES.'
-    return head(title, desc, f'projects/{p["slug"]}.html', root) + f'''
+    others = "".join(pcard(o, root) for o in PROJECTS if o["slug"] != p["slug"])
+    area_note = "Ashiana sells on carpet area; the prices shown are Phase 5 launch prices." if p["slug"] == "ashiana-amarah" else "Sizes are super areas. Price examples use the current market rate above; the final price depends on floor, facing and condition."
+    # hero
+    if x["imgs"]:
+        hero_style = f' style="--img:url(\'{base}{x["imgs"][0]}\')"'; hero_cls = "phero photo"
+        hero_art = ""
+    else:
+        hero_style = ""; hero_cls = "phero"
+        hero_art = f'<div class="art">{art(p, ident="h")}</div>'
+    # gallery
+    if x["imgs"]:
+        slides = "".join(f'<figure class="slide"><img src="{base}{f}" alt="{esc(p["name"])} — {esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f, c in zip(x["imgs"], x["caps"]))
+        gallery = f"""<section class="gal-sec" aria-labelledby="gal-h"><div class="wrap">
+<div class="gal-head"><h2 id="gal-h">Inside {esc(p["name"])}</h2><div class="gal-btns"><button type="button" class="gprev" aria-label="Previous photo">‹</button><button type="button" class="gnext" aria-label="Next photo">›</button></div></div>
+<div class="gallery" tabindex="0">{slides}</div>
+<p class="form-note">Artist's impressions from the developer's brochure, for representation only. Ask us for actual site photos and videos of available units.</p>
+</div></section>"""
+    else:
+        gallery = f"""<section class="gal-sec" aria-labelledby="gal-h"><div class="wrap"><div class="nophoto"><h2 id="gal-h">Photos &amp; walkthrough videos</h2><p>We share the developer's brochure and actual photos and videos of available {esc(p["name"])} homes on WhatsApp.</p><a class="btn btn-gold" href="https://wa.me/{WA}?text={('Please share photos and brochure of ' + p['name']).replace(' ','%20')}">Get photos on WhatsApp</a></div></div></section>"""
+    # price trend bars
+    mx = max(v for _, v, _ in x["bars"])
+    bars = "".join(f'<div class="bar"><span class="bl">{esc(l)}</span><span class="bt"><i style="width:{v/mx*100:.0f}%"></i></span><b>{rupee(v)}</b><em>{esc(n)}</em></div>' for l, v, n in x["bars"])
+    now_rate, src, now_note = x["now"]
+    badge = '<span class="badge">BIG PROPERTIES market rate</span>' if src == "bp" else '<span class="badge web">Indicative market range</span>'
+    rent = ""
+    if x["rent"]:
+        rent = '<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg"><tbody>' + "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)} per month</td></tr>' for a, b in x["rent"]) + '</tbody></table>'
+    growth = "".join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in x["growth"])
+    mapimg = f'<figure class="loc-map"><img src="{base}{x["map"]}" alt="Location map of {esc(p["name"])}" ><figcaption>Location map from the developer, not to scale.</figcaption></figure>' if x["map"] else ""
+    title = f'{p["name"]} {p["sector"]} Gurgaon — Price Trend, Floor Plans & Resale | BIG PROPERTIES'
+    desc = f'{p["name"]}, {p["sector"]} Gurugram by {p["builder"]}: sizes, launch price, current market rate, price trend, future growth and available units — from BIG PROPERTIES.'
+    return head(title, desc, f'projects/{p["slug"]}.html', root) + f"""
 <main>
-<section class="phero" style="padding:0" aria-labelledby="ph"><div class="wrap">
+<section class="{hero_cls}"{hero_style} aria-labelledby="ph"><div class="wrap">
 <div>
 <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / {esc(p["name"])}</div>
 <h1 id="ph">{esc(p["name"])}</h1>
-<p class="lead" style="font-size:1.2rem;color:#E9D9A6;margin-bottom:.6em">{esc(p["tag"])} · {p["sector"]}, Gurugram</p>
+<p class="lead tagline">{esc(p["tag"])} · {p["sector"]}, Gurugram</p>
 <p class="lead">{esc(p["intro"])}</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:24px"><a class="btn btn-gold" href="#enquire">Get price list &amp; floor plans</a><a class="btn btn-line" style="color:#fff" href="https://wa.me/{WA}?text={('Hello, please share details of ' + p['name'] + ' ' + p['sector']).replace(' ','%20')}">WhatsApp</a></div>
+<div class="actions"><a class="btn btn-gold" href="#enquire">Get price list &amp; floor plans</a><a class="btn btn-line" href="https://wa.me/{WA}?text={('Hello, please share details of ' + p['name'] + ' ' + p['sector']).replace(' ','%20')}">WhatsApp</a></div>
 </div>
-<div class="art">{art(p, ident="h")}</div>
+{hero_art}
 </div></section>
 
 <div class="wrap"><div class="facts">{facts}</div></div>
+<nav class="pnav wrap" aria-label="On this page"><a href="#gal-h">Photos</a><a href="#price-h">Price &amp; trend</a><a href="#cfg-h">Sizes</a><a href="#loc-h">Location</a><a href="#grow-h">Future growth</a><a href="#am-h">Amenities</a><a href="#enquire">Enquire</a></nav>
 
-<section aria-labelledby="cfg-h"><div class="wrap grid2">
+{gallery}
+
+<section aria-labelledby="price-h" class="price-sec"><div class="wrap grid2">
 <div>
-<h2 id="cfg-h">Homes &amp; sizes</h2>
-<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th></th></tr></thead><tbody>{cfg}</tbody></table>
-<p class="form-note">{area_note} Prices change often — we share the current price list, payment plan and best available resale units on request.</p>
-<h3 style="margin-top:40px">Amenities</h3>
-<ul class="ticks">{amen}</ul>
-<h3 style="margin-top:40px">Location advantages</h3>
-<ul class="ticks">{loc}</ul>
-<div class="why" style="margin-top:40px"><h3>Our view</h3><p>{esc(p["why"])}</p></div>
-<p class="disclaimer">RERA: {esc(p["rera"])}. Developer: {esc(p["builder"])}. Information is compiled from public sources and is indicative only; sizes, possession dates and amenities may change. Please verify with the developer and on haryanarera.gov.in before booking. BIG PROPERTIES is an independent real estate advisor and not the developer.</p>
+<h2 id="price-h">Price: launch to today</h2>
+<div class="pcards">
+<div class="pc"><span>Launched</span><b>{esc(x["launch"][0])}</b><p>{esc(x["launch"][1])}</p></div>
+<div class="pc now"><span>Current market price {badge}</span><b>{esc(now_rate)}</b><p>{esc(now_note)}</p></div>
 </div>
-<div id="enquire" style="position:sticky;top:100px">{form(p["name"], root)}</div>
+<h3 style="margin-top:34px">Price trend (per sq ft)</h3>
+<div class="bars">{bars}</div>
+<p class="trendnote">{esc(x["trend"])}</p>
+
+<h3 id="cfg-h" style="margin-top:40px">Homes, sizes &amp; prices</h3>
+<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody>{cfg}</tbody></table>
+<p class="form-note">{area_note}</p>
+{rent}
+
+<h3 id="loc-h" style="margin-top:40px">Location advantages</h3>
+<ul class="ticks">{loc}</ul>
+{mapimg}
+
+<h3 id="grow-h" style="margin-top:40px">Future growth: what is coming next</h3>
+<ul class="growth">{growth}</ul>
+
+<h3 id="am-h" style="margin-top:40px">Amenities</h3>
+<ul class="ticks">{amen}</ul>
+
+<div class="why" style="margin-top:40px"><h3>Our view</h3><p>{esc(p["why"])}</p></div>
+<p class="disclaimer">RERA: {esc(p["rera"])}. Developer: {esc(p["builder"])}. Price trends and market ranges are compiled from BIG PROPERTIES deal data and public portal / news sources and are indicative only; launch prices, sizes, possession dates, amenities and government projects may change. Please verify with the developer and on haryanarera.gov.in before booking. BIG PROPERTIES is an independent real estate advisor and not the developer.</p>
+</div>
+<div id="enquire" class="sticky-form">{form(p["name"], root)}</div>
 </div></section>
 
 <section class="alt" aria-labelledby="more-h"><div class="wrap">
@@ -406,7 +465,7 @@ def project_page(p):
 <div class="grid3">{others}</div>
 </div></section>
 </main>
-''' + footer(root)
+""" + footer(root)
 
 def write(path, txt):
     with open(path, "w") as f: f.write(txt)

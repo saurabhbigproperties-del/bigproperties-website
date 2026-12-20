@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://bigproperties.in/assets/logo-sm.png">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,6 +50,7 @@
 var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n&&n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+document.querySelectorAll('.gal-sec').forEach(function(g){var t=g.querySelector('.gallery');if(!t)return;var st=function(d){t.scrollBy({left:d*t.clientWidth*0.8,behavior:'smooth'})};g.querySelector('.gprev').addEventListener('click',function(){st(-1)});g.querySelector('.gnext').addEventListener('click',function(){st(1)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)})});
 var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 document.querySelectorAll('form[data-enquiry]').forEach(function(f){
 f.addEventListener('submit',function(e){e.preventDefault();
