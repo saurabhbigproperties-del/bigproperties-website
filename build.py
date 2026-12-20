@@ -188,7 +188,7 @@ def head(title, desc, path, root):
 <meta property="og:image" content="{SITE}/assets/logo-sm.png">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="{root}assets/icon.png">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v=3">
 </head>
 <body>
 <header class="top"><div class="wrap">
