@@ -189,6 +189,7 @@ def head(title, desc, path, root):
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="{root}assets/icon.png">
 <link rel="stylesheet" href="{root}assets/site.css?v=5">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"{SITE}/#business","name":"BIG PROPERTIES","alternateName":"Big Properties Gurgaon","legalName":"Star Shape & Structure Pvt. Ltd.","url":"{SITE}/","logo":"{SITE}/assets/logo-sm.png","image":"{SITE}/assets/logo-sm.png","telephone":"+91-9911782003","email":"saurabh@bigproperties.in","founder":{{"@type":"Person","name":"Saurabh Shah"}},"address":{{"@type":"PostalAddress","streetAddress":"J1-77, First Floor, Vatika Sector 83","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122004","addressCountry":"IN"}},"areaServed":["New Gurgaon","Gurugram","Dwarka Expressway","Sohna Road"],"priceRange":"₹₹₹","sameAs":["https://www.instagram.com/bigproperties.gurgaon/"]}}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
