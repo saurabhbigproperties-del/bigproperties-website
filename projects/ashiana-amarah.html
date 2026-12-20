@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://bigproperties.in/assets/logo-sm.png">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=5">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -27,6 +27,7 @@
 <a class="btn btn-gold" href="tel:+919911782003">Call +91 99117 82003</a>
 </nav>
 </div></header>
+<div id="site-banner" class="site-banner" hidden></div>
 
 <main>
 <section class="phero" aria-labelledby="ph"><div class="wrap">
@@ -41,6 +42,8 @@
 </div></section>
 
 <div class="wrap"><div class="facts"><div><span>Developer</span><b>Ashiana Housing</b></div><div><span>Land</span><b>About 22 acres, 80% open</b></div><div><span>Homes</span><b>3 &amp; 4 BHK</b></div><div><span>Possession</span><b>Phase-wise, from 2027</b></div></div></div>
+<div id="pdata" data-slug="ashiana-amarah" data-carpet="1" hidden></div>
+<div class="wrap"><div id="pnote" class="pnote" hidden></div></div>
 <nav class="pnav wrap" aria-label="On this page"><a href="#gal-h">Photos</a><a href="#price-h">Price &amp; trend</a><a href="#cfg-h">Sizes</a><a href="#loc-h">Location</a><a href="#grow-h">Future growth</a><a href="#am-h">Amenities</a><a href="#enquire">Enquire</a></nav>
 
 <section class="gal-sec" aria-labelledby="gal-h"><div class="wrap"><div class="nophoto"><h2 id="gal-h">Photos &amp; walkthrough videos</h2><p>We share the developer's brochure and actual photos and videos of available Ashiana Amarah homes on WhatsApp.</p><a class="btn btn-gold" href="https://wa.me/919911782003?text=Please%20share%20photos%20and%20brochure%20of%20Ashiana%20Amarah">Get photos on WhatsApp</a></div></div></section>
@@ -50,16 +53,16 @@
 <h2 id="price-h">Price: launch to today</h2>
 <div class="pcards">
 <div class="pc"><span>Launched</span><b>October 2022</b><p>Phase 1 (224 homes) sold out on launch day — about ₹242 Cr for 3.95 lakh sq ft, roughly ₹6,100 per sq ft of saleable area.</p></div>
-<div class="pc now"><span>Current market price <span class="badge web">Indicative market range</span></span><b>≈ ₹14,000 – ₹15,000 per sq ft (saleable)</b><p>Indicative resale average (mid-2025). Phase 5 (2025) is priced ₹2.49 – 2.87 Cr for 3 BHK and about ₹4.21 Cr for 4 BHK.</p></div>
+<div class="pc now" id="now-card"><span>Current market price <span class="bdg"><span class="badge web">Indicative market range</span></span></span><b id="now-rate">≈ ₹14,000 – ₹15,000 per sq ft (saleable)</b><p id="now-note">Indicative resale average (mid-2025). Phase 5 (2025) is priced ₹2.49 – 2.87 Cr for 3 BHK and about ₹4.21 Cr for 4 BHK.</p></div>
 </div>
 <h3 style="margin-top:34px">Price trend (per sq ft)</h3>
 <div class="bars"><div class="bar"><span class="bl">Phase 1, 2022</span><span class="bt"><i style="width:41%"></i></span><b>₹6,100</b><em>Launch (saleable basis)</em></div><div class="bar"><span class="bl">Mid 2025</span><span class="bt"><i style="width:100%"></i></span><b>₹14,750</b><em>Resale average</em></div></div>
 <p class="trendnote">Each new phase has launched higher than the last; resale prices have more than doubled since the 2022 launch.</p>
 
 <h3 id="cfg-h" style="margin-top:40px">Homes, sizes &amp; prices</h3>
-<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody><tr><td><b>3 BHK + 2T</b></td><td>1,000 sq ft carpet</td><td>≈ ₹2.49 Cr (Phase 5)</td></tr><tr><td><b>3 BHK + 3T</b></td><td>1,205 sq ft carpet</td><td>≈ ₹2.87 Cr (Phase 5)</td></tr><tr><td><b>4 BHK + 4T + Deck</b></td><td>1,444 sq ft carpet</td><td>≈ ₹4.21 Cr (Phase 5)</td></tr></tbody></table>
+<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody><tr data-size="1,000 sq ft carpet"><td><b>3 BHK + 2T</b></td><td>1,000 sq ft carpet</td><td class="exp">≈ ₹2.49 Cr (Phase 5)</td></tr><tr data-size="1,205 sq ft carpet"><td><b>3 BHK + 3T</b></td><td>1,205 sq ft carpet</td><td class="exp">≈ ₹2.87 Cr (Phase 5)</td></tr><tr data-size="1,444 sq ft carpet"><td><b>4 BHK + 4T + Deck</b></td><td>1,444 sq ft carpet</td><td class="exp">≈ ₹4.21 Cr (Phase 5)</td></tr></tbody></table>
 <p class="form-note">Ashiana sells on carpet area; the prices shown are Phase 5 launch prices.</p>
-
+<div id="rent-slot"></div>
 
 <h3 id="loc-h" style="margin-top:40px">Location advantages</h3>
 <ul class="ticks"><li>About 15 minutes from NH-48</li><li>RPS International School close by</li><li>Hospitals within a few minutes</li><li>Growing New Gurgaon social infrastructure</li></ul>
@@ -147,6 +150,26 @@ var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n&&n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});
 document.querySelectorAll('.gal-sec').forEach(function(g){var t=g.querySelector('.gallery');if(!t)return;var st=function(d){t.scrollBy({left:d*t.clientWidth*0.8,behavior:'smooth'})};g.querySelector('.gprev').addEventListener('click',function(){st(-1)});g.querySelector('.gnext').addEventListener('click',function(){st(1)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)})});
+
+(function(){
+var SB='https://rzkwgkkndqapqcevzqeq.supabase.co',K='sb_publishable_SJ_ZAG2ooLxxRC8aKsrQQQ_LNBsCqIq';
+var fmt=function(n){return '₹'+n.toLocaleString('en-IN')},cr=function(v){return v>=1e7?'₹'+(v/1e7).toFixed(2).replace(/0$/,'')+' Cr':'₹'+(v/1e5).toFixed(0)+' L'};
+var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+fetch(SB+'/rest/v1/website_content?select=slug,field,value',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+var pd=document.getElementById('pdata'),slug=pd?pd.dataset.slug:null;
+rows.forEach(function(r){
+if(r.slug==='site'&&r.field==='banner'){var b=document.getElementById('site-banner');if(b){b.textContent=r.value.text;b.hidden=false}}
+if(!slug||r.slug!==slug)return;
+if(r.field==='note'){var n=document.getElementById('pnote');n.innerHTML='<b>Latest update</b> '+esc(r.value.text);n.hidden=false}
+if(r.field==='rate'){var v=r.value;document.getElementById('now-rate').textContent=fmt(v.min)+(v.max>v.min?' – '+fmt(v.max):'')+' per sq ft';
+document.querySelector('#now-card .bdg').innerHTML='<span class="badge">BIG PROPERTIES market rate</span>';
+document.getElementById('now-note').textContent=v.note||'Current resale market rate, updated by BIG PROPERTIES.';
+if(pd.dataset.carpet!=='1')document.querySelectorAll('tr[data-size]').forEach(function(tr){var nums=(tr.dataset.size.match(/[0-9,]{3,}/g)||[]).map(function(x){return +x.replace(/,/g,'')}).filter(function(x){return x>=400});if(!nums.length)return;var lo=Math.min.apply(null,nums)*v.min,hi=Math.max.apply(null,nums)*v.max;tr.querySelector('.exp').textContent='≈ '+cr(lo)+(hi-lo>2e5?' – '+cr(hi).replace('₹',''):'')});}
+if(r.field==='rent'){var h='<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg"><tbody>'+r.value.map(function(x){return '<tr><td><b>'+esc(x.bhk)+'</b></td><td>'+esc(x.amount)+' per month</td></tr>'}).join('')+'</tbody></table>';var t=document.getElementById('rent-t');if(t){t.outerHTML=h.replace('<h3 style="margin-top:34px">Monthly rent</h3>','');}else{var sl=document.getElementById('rent-slot');if(sl)sl.innerHTML=h}}
+});
+}).catch(function(){});
+})();
+
 var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 document.querySelectorAll('form[data-enquiry]').forEach(function(f){
 f.addEventListener('submit',function(e){e.preventDefault();

@@ -188,7 +188,7 @@ def head(title, desc, path, root):
 <meta property="og:image" content="{SITE}/assets/logo-sm.png">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="{root}assets/icon.png">
-<link rel="stylesheet" href="{root}assets/site.css?v=4">
+<link rel="stylesheet" href="{root}assets/site.css?v=5">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -202,6 +202,7 @@ def head(title, desc, path, root):
 <a class="btn btn-gold" href="tel:{TEL}">Call {PHONE}</a>
 </nav>
 </div></header>
+<div id="site-banner" class="site-banner" hidden></div>
 '''
 
 def form(project=None, root=""):
@@ -252,6 +253,26 @@ var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 n&&n.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',function(){{n.classList.remove('open');b.setAttribute('aria-expanded','false')}})}});
 document.querySelectorAll('.gal-sec').forEach(function(g){{var t=g.querySelector('.gallery');if(!t)return;var st=function(d){{t.scrollBy({{left:d*t.clientWidth*0.8,behavior:'smooth'}})}};g.querySelector('.gprev').addEventListener('click',function(){{st(-1)}});g.querySelector('.gnext').addEventListener('click',function(){{st(1)}});t.addEventListener('keydown',function(e){{if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)}})}});
+
+(function(){{
+var SB='https://rzkwgkkndqapqcevzqeq.supabase.co',K='sb_publishable_SJ_ZAG2ooLxxRC8aKsrQQQ_LNBsCqIq';
+var fmt=function(n){{return '₹'+n.toLocaleString('en-IN')}},cr=function(v){{return v>=1e7?'₹'+(v/1e7).toFixed(2).replace(/0$/,'')+' Cr':'₹'+(v/1e5).toFixed(0)+' L'}};
+var esc=function(t){{var d=document.createElement('div');d.textContent=t;return d.innerHTML}};
+fetch(SB+'/rest/v1/website_content?select=slug,field,value',{{headers:{{apikey:K,Authorization:'Bearer '+K}}}}).then(function(r){{return r.ok?r.json():[]}}).then(function(rows){{
+var pd=document.getElementById('pdata'),slug=pd?pd.dataset.slug:null;
+rows.forEach(function(r){{
+if(r.slug==='site'&&r.field==='banner'){{var b=document.getElementById('site-banner');if(b){{b.textContent=r.value.text;b.hidden=false}}}}
+if(!slug||r.slug!==slug)return;
+if(r.field==='note'){{var n=document.getElementById('pnote');n.innerHTML='<b>Latest update</b> '+esc(r.value.text);n.hidden=false}}
+if(r.field==='rate'){{var v=r.value;document.getElementById('now-rate').textContent=fmt(v.min)+(v.max>v.min?' – '+fmt(v.max):'')+' per sq ft';
+document.querySelector('#now-card .bdg').innerHTML='<span class="badge">BIG PROPERTIES market rate</span>';
+document.getElementById('now-note').textContent=v.note||'Current resale market rate, updated by BIG PROPERTIES.';
+if(pd.dataset.carpet!=='1')document.querySelectorAll('tr[data-size]').forEach(function(tr){{var nums=(tr.dataset.size.match(/[0-9,]{{3,}}/g)||[]).map(function(x){{return +x.replace(/,/g,'')}}).filter(function(x){{return x>=400}});if(!nums.length)return;var lo=Math.min.apply(null,nums)*v.min,hi=Math.max.apply(null,nums)*v.max;tr.querySelector('.exp').textContent='≈ '+cr(lo)+(hi-lo>2e5?' – '+cr(hi).replace('₹',''):'')}});}}
+if(r.field==='rent'){{var h='<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg"><tbody>'+r.value.map(function(x){{return '<tr><td><b>'+esc(x.bhk)+'</b></td><td>'+esc(x.amount)+' per month</td></tr>'}}).join('')+'</tbody></table>';var t=document.getElementById('rent-t');if(t){{t.outerHTML=h.replace('<h3 style="margin-top:34px">Monthly rent</h3>','');}}else{{var sl=document.getElementById('rent-slot');if(sl)sl.innerHTML=h}}}}
+}});
+}}).catch(function(){{}});
+}})();
+
 var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 document.querySelectorAll('form[data-enquiry]').forEach(function(f){{
 f.addEventListener('submit',function(e){{e.preventDefault();
@@ -376,7 +397,7 @@ def project_page(p):
     x = EXTRA[p["slug"]]
     base = f'{root}assets/projects/{p["slug"]}/'
     facts = "".join(f'<div><span>{esc(k)}</span><b>{esc(v)}</b></div>' for k, v in p["facts"])
-    cfg = "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in x["examples"])
+    cfg = "".join(f'<tr data-size="{esc(b)}"><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td class="exp">{esc(c)}</td></tr>' for a, b, c in x["examples"])
     amen = "".join(f"<li>{esc(a)}</li>" for a in p["amen"])
     loc = "".join(f"<li>{esc(a)}</li>" for a in p["loc"])
     others = "".join(pcard(o, root) for o in PROJECTS if o["slug"] != p["slug"])
@@ -405,7 +426,7 @@ def project_page(p):
     badge = '<span class="badge">BIG PROPERTIES market rate</span>' if src == "bp" else '<span class="badge web">Indicative market range</span>'
     rent = ""
     if x["rent"]:
-        rent = '<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg"><tbody>' + "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)} per month</td></tr>' for a, b in x["rent"]) + '</tbody></table>'
+        rent = '<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg" id="rent-t"><tbody>' + "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)} per month</td></tr>' for a, b in x["rent"]) + '</tbody></table>'
     growth = "".join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in x["growth"])
     mapimg = f'<figure class="loc-map"><img src="{base}{x["map"]}" alt="Location map of {esc(p["name"])}" ><figcaption>Location map from the developer, not to scale.</figcaption></figure>' if x["map"] else ""
     title = f'{p["name"]} {p["sector"]} Gurgaon — Price Trend, Floor Plans & Resale | BIG PROPERTIES'
@@ -424,6 +445,8 @@ def project_page(p):
 </div></section>
 
 <div class="wrap"><div class="facts">{facts}</div></div>
+<div id="pdata" data-slug="{p["slug"]}" data-carpet="{1 if p["slug"]=="ashiana-amarah" else 0}" hidden></div>
+<div class="wrap"><div id="pnote" class="pnote" hidden></div></div>
 <nav class="pnav wrap" aria-label="On this page"><a href="#gal-h">Photos</a><a href="#price-h">Price &amp; trend</a><a href="#cfg-h">Sizes</a><a href="#loc-h">Location</a><a href="#grow-h">Future growth</a><a href="#am-h">Amenities</a><a href="#enquire">Enquire</a></nav>
 
 {gallery}
@@ -433,7 +456,7 @@ def project_page(p):
 <h2 id="price-h">Price: launch to today</h2>
 <div class="pcards">
 <div class="pc"><span>Launched</span><b>{esc(x["launch"][0])}</b><p>{esc(x["launch"][1])}</p></div>
-<div class="pc now"><span>Current market price {badge}</span><b>{esc(now_rate)}</b><p>{esc(now_note)}</p></div>
+<div class="pc now" id="now-card"><span>Current market price <span class="bdg">{badge}</span></span><b id="now-rate">{esc(now_rate)}</b><p id="now-note">{esc(now_note)}</p></div>
 </div>
 <h3 style="margin-top:34px">Price trend (per sq ft)</h3>
 <div class="bars">{bars}</div>
@@ -442,7 +465,7 @@ def project_page(p):
 <h3 id="cfg-h" style="margin-top:40px">Homes, sizes &amp; prices</h3>
 <table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody>{cfg}</tbody></table>
 <p class="form-note">{area_note}</p>
-{rent}
+{rent if rent else '<div id="rent-slot"></div>'}
 
 <h3 id="loc-h" style="margin-top:40px">Location advantages</h3>
 <ul class="ticks">{loc}</ul>

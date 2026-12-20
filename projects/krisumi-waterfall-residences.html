@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://bigproperties.in/assets/logo-sm.png">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=5">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -27,6 +27,7 @@
 <a class="btn btn-gold" href="tel:+919911782003">Call +91 99117 82003</a>
 </nav>
 </div></header>
+<div id="site-banner" class="site-banner" hidden></div>
 
 <main>
 <section class="phero photo" style="--img:url('../assets/projects/krisumi-waterfall-residences/1.jpg')" aria-labelledby="ph"><div class="wrap">
@@ -41,6 +42,8 @@
 </div></section>
 
 <div class="wrap"><div class="facts"><div><span>Developer</span><b>Krishna Group × Sumitomo</b></div><div><span>Location</span><b>Sector 36A, Dwarka Expy</b></div><div><span>Homes</span><b>2, 3 &amp; 4 BHK</b></div><div><span>Status</span><b>Possession started</b></div></div></div>
+<div id="pdata" data-slug="krisumi-waterfall-residences" data-carpet="0" hidden></div>
+<div class="wrap"><div id="pnote" class="pnote" hidden></div></div>
 <nav class="pnav wrap" aria-label="On this page"><a href="#gal-h">Photos</a><a href="#price-h">Price &amp; trend</a><a href="#cfg-h">Sizes</a><a href="#loc-h">Location</a><a href="#grow-h">Future growth</a><a href="#am-h">Amenities</a><a href="#enquire">Enquire</a></nav>
 
 <section class="gal-sec" aria-labelledby="gal-h"><div class="wrap">
@@ -54,16 +57,16 @@
 <h2 id="price-h">Price: launch to today</h2>
 <div class="pcards">
 <div class="pc"><span>Launched</span><b>2018</b><p>Phase 1 RERA registered in 2018; possession started in 2024.</p></div>
-<div class="pc now"><span>Current market price <span class="badge web">Indicative market range</span></span><b>≈ ₹19,000 – ₹21,000 per sq ft</b><p>Indicative from portal data (2025). Ask us for today&#x27;s verified rate.</p></div>
+<div class="pc now" id="now-card"><span>Current market price <span class="bdg"><span class="badge web">Indicative market range</span></span></span><b id="now-rate">≈ ₹19,000 – ₹21,000 per sq ft</b><p id="now-note">Indicative from portal data (2025). Ask us for today&#x27;s verified rate.</p></div>
 </div>
 <h3 style="margin-top:34px">Price trend (per sq ft)</h3>
 <div class="bars"><div class="bar"><span class="bl">Q1 2025</span><span class="bt"><i style="width:89%"></i></span><b>₹18,750</b><em>Portal average</em></div><div class="bar"><span class="bl">Q2 2025</span><span class="bt"><i style="width:91%"></i></span><b>₹19,150</b><em>Portal average</em></div><div class="bar"><span class="bl">Asking 2025</span><span class="bt"><i style="width:100%"></i></span><b>₹21,000</b><em>Builder / asking</em></div></div>
 <p class="trendnote">Sector 36A is now among New Gurgaon&#x27;s highest-priced pockets, at around ₹19,800 per sq ft on average.</p>
 
 <h3 id="cfg-h" style="margin-top:40px">Homes, sizes &amp; prices</h3>
-<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody><tr><td><b>2 BHK (2 LDK)</b></td><td>from 1,448 sq ft</td><td>from ≈ ₹2.8 – 3.0 Cr</td></tr><tr><td><b>3 BHK</b></td><td>1,946 – 2,528 sq ft</td><td>≈ ₹3.7 – 5.3 Cr</td></tr><tr><td><b>4 BHK &amp; penthouses</b></td><td>up to 6,353 sq ft</td><td>on request</td></tr></tbody></table>
+<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody><tr data-size="from 1,448 sq ft"><td><b>2 BHK (2 LDK)</b></td><td>from 1,448 sq ft</td><td class="exp">from ≈ ₹2.8 – 3.0 Cr</td></tr><tr data-size="1,946 – 2,528 sq ft"><td><b>3 BHK</b></td><td>1,946 – 2,528 sq ft</td><td class="exp">≈ ₹3.7 – 5.3 Cr</td></tr><tr data-size="up to 6,353 sq ft"><td><b>4 BHK &amp; penthouses</b></td><td>up to 6,353 sq ft</td><td class="exp">on request</td></tr></tbody></table>
 <p class="form-note">Sizes are super areas. Price examples use the current market rate above; the final price depends on floor, facing and condition.</p>
-
+<div id="rent-slot"></div>
 
 <h3 id="loc-h" style="margin-top:40px">Location advantages</h3>
 <ul class="ticks"><li>On the Dwarka Expressway, close to NH-48</li><li>IGI Airport about 25 km</li><li>Hyatt Regency Gurgaon nearby</li><li>Quick access to Cyber City and Udyog Vihar</li></ul>
@@ -151,6 +154,26 @@ var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n&&n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});
 document.querySelectorAll('.gal-sec').forEach(function(g){var t=g.querySelector('.gallery');if(!t)return;var st=function(d){t.scrollBy({left:d*t.clientWidth*0.8,behavior:'smooth'})};g.querySelector('.gprev').addEventListener('click',function(){st(-1)});g.querySelector('.gnext').addEventListener('click',function(){st(1)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)})});
+
+(function(){
+var SB='https://rzkwgkkndqapqcevzqeq.supabase.co',K='sb_publishable_SJ_ZAG2ooLxxRC8aKsrQQQ_LNBsCqIq';
+var fmt=function(n){return '₹'+n.toLocaleString('en-IN')},cr=function(v){return v>=1e7?'₹'+(v/1e7).toFixed(2).replace(/0$/,'')+' Cr':'₹'+(v/1e5).toFixed(0)+' L'};
+var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+fetch(SB+'/rest/v1/website_content?select=slug,field,value',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+var pd=document.getElementById('pdata'),slug=pd?pd.dataset.slug:null;
+rows.forEach(function(r){
+if(r.slug==='site'&&r.field==='banner'){var b=document.getElementById('site-banner');if(b){b.textContent=r.value.text;b.hidden=false}}
+if(!slug||r.slug!==slug)return;
+if(r.field==='note'){var n=document.getElementById('pnote');n.innerHTML='<b>Latest update</b> '+esc(r.value.text);n.hidden=false}
+if(r.field==='rate'){var v=r.value;document.getElementById('now-rate').textContent=fmt(v.min)+(v.max>v.min?' – '+fmt(v.max):'')+' per sq ft';
+document.querySelector('#now-card .bdg').innerHTML='<span class="badge">BIG PROPERTIES market rate</span>';
+document.getElementById('now-note').textContent=v.note||'Current resale market rate, updated by BIG PROPERTIES.';
+if(pd.dataset.carpet!=='1')document.querySelectorAll('tr[data-size]').forEach(function(tr){var nums=(tr.dataset.size.match(/[0-9,]{3,}/g)||[]).map(function(x){return +x.replace(/,/g,'')}).filter(function(x){return x>=400});if(!nums.length)return;var lo=Math.min.apply(null,nums)*v.min,hi=Math.max.apply(null,nums)*v.max;tr.querySelector('.exp').textContent='≈ '+cr(lo)+(hi-lo>2e5?' – '+cr(hi).replace('₹',''):'')});}
+if(r.field==='rent'){var h='<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg"><tbody>'+r.value.map(function(x){return '<tr><td><b>'+esc(x.bhk)+'</b></td><td>'+esc(x.amount)+' per month</td></tr>'}).join('')+'</tbody></table>';var t=document.getElementById('rent-t');if(t){t.outerHTML=h.replace('<h3 style="margin-top:34px">Monthly rent</h3>','');}else{var sl=document.getElementById('rent-slot');if(sl)sl.innerHTML=h}}
+});
+}).catch(function(){});
+})();
+
 var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 document.querySelectorAll('form[data-enquiry]').forEach(function(f){
 f.addEventListener('submit',function(e){e.preventDefault();

@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://bigproperties.in/assets/logo-sm.png">
 <meta name="theme-color" content="#0A1F44">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=5">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -27,6 +27,7 @@
 <a class="btn btn-gold" href="tel:+919911782003">Call +91 99117 82003</a>
 </nav>
 </div></header>
+<div id="site-banner" class="site-banner" hidden></div>
 
 <main>
 <section class="phero photo" style="--img:url('../assets/projects/godrej-air/1.jpg')" aria-labelledby="ph"><div class="wrap">
@@ -41,6 +42,8 @@
 </div></section>
 
 <div class="wrap"><div class="facts"><div><span>Developer</span><b>Godrej Properties</b></div><div><span>Land</span><b>About 10 acres</b></div><div><span>Homes</span><b>2, 3 &amp; 4 BHK</b></div><div><span>Status</span><b>Ready &amp; under-construction phases</b></div></div></div>
+<div id="pdata" data-slug="godrej-air" data-carpet="0" hidden></div>
+<div class="wrap"><div id="pnote" class="pnote" hidden></div></div>
 <nav class="pnav wrap" aria-label="On this page"><a href="#gal-h">Photos</a><a href="#price-h">Price &amp; trend</a><a href="#cfg-h">Sizes</a><a href="#loc-h">Location</a><a href="#grow-h">Future growth</a><a href="#am-h">Amenities</a><a href="#enquire">Enquire</a></nav>
 
 <section class="gal-sec" aria-labelledby="gal-h"><div class="wrap">
@@ -54,16 +57,16 @@
 <h2 id="price-h">Price: launch to today</h2>
 <div class="pcards">
 <div class="pc"><span>Launched</span><b>December 2018</b><p>Phase I RERA registered 7 Dec 2018. Phases now ready to move, with later towers under construction.</p></div>
-<div class="pc now"><span>Current market price <span class="badge">BIG PROPERTIES market rate</span></span><b>₹14,000 – ₹14,500 per sq ft</b><p>Same rate for 2 BHK, 3 BHK, 3 BHK + utility and 4 BHK (resale, super area).</p></div>
+<div class="pc now" id="now-card"><span>Current market price <span class="bdg"><span class="badge">BIG PROPERTIES market rate</span></span></span><b id="now-rate">₹14,000 – ₹14,500 per sq ft</b><p id="now-note">Same rate for 2 BHK, 3 BHK, 3 BHK + utility and 4 BHK (resale, super area).</p></div>
 </div>
 <h3 style="margin-top:34px">Price trend (per sq ft)</h3>
 <div class="bars"><div class="bar"><span class="bl">Sep 2024</span><span class="bt"><i style="width:91%"></i></span><b>₹12,900</b><em>Listings average</em></div><div class="bar"><span class="bl">Sep 2025</span><span class="bt"><i style="width:97%"></i></span><b>₹13,850</b><em>Portal average</em></div><div class="bar"><span class="bl">Dec 2026</span><span class="bt"><i style="width:100%"></i></span><b>₹14,250</b><em>BIG PROPERTIES rate</em></div></div>
 <p class="trendnote">Godrej Air Phase I prices rose about 62% over three years, and Sector 85 about 158% over five years, per Housing.com data (2025).</p>
 
 <h3 id="cfg-h" style="margin-top:40px">Homes, sizes &amp; prices</h3>
-<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody><tr><td><b>2 BHK</b></td><td>1,406 sq ft</td><td>≈ ₹1.97 – 2.04 Cr</td></tr><tr><td><b>3 BHK</b></td><td>1,829 sq ft</td><td>≈ ₹2.56 – 2.65 Cr</td></tr><tr><td><b>3 BHK + Utility</b></td><td>2,129 sq ft</td><td>≈ ₹2.98 – 3.09 Cr</td></tr><tr><td><b>4 BHK</b></td><td>2,599 sq ft</td><td>≈ ₹3.64 – 3.77 Cr</td></tr></tbody></table>
+<table class="cfg"><thead><tr><th>Type</th><th>Size</th><th>Price</th></tr></thead><tbody><tr data-size="1,406 sq ft"><td><b>2 BHK</b></td><td>1,406 sq ft</td><td class="exp">≈ ₹1.97 – 2.04 Cr</td></tr><tr data-size="1,829 sq ft"><td><b>3 BHK</b></td><td>1,829 sq ft</td><td class="exp">≈ ₹2.56 – 2.65 Cr</td></tr><tr data-size="2,129 sq ft"><td><b>3 BHK + Utility</b></td><td>2,129 sq ft</td><td class="exp">≈ ₹2.98 – 3.09 Cr</td></tr><tr data-size="2,599 sq ft"><td><b>4 BHK</b></td><td>2,599 sq ft</td><td class="exp">≈ ₹3.64 – 3.77 Cr</td></tr></tbody></table>
 <p class="form-note">Sizes are super areas. Price examples use the current market rate above; the final price depends on floor, facing and condition.</p>
-<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg"><tbody><tr><td><b>2 BHK</b></td><td>₹40,000 – 45,000 per month</td></tr><tr><td><b>3 BHK</b></td><td>₹50,000 per month</td></tr><tr><td><b>3 BHK + Utility</b></td><td>₹55,000 per month</td></tr><tr><td><b>4 BHK</b></td><td>₹60,000 per month</td></tr></tbody></table>
+<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg" id="rent-t"><tbody><tr><td><b>2 BHK</b></td><td>₹40,000 – 45,000 per month</td></tr><tr><td><b>3 BHK</b></td><td>₹50,000 per month</td></tr><tr><td><b>3 BHK + Utility</b></td><td>₹55,000 per month</td></tr><tr><td><b>4 BHK</b></td><td>₹60,000 per month</td></tr></tbody></table>
 
 <h3 id="loc-h" style="margin-top:40px">Location advantages</h3>
 <ul class="ticks"><li>About 1.5 km from Dwarka Expressway</li><li>Quick link to NH-48 and Sohna Road</li><li>St. Andrews World School and DPS Sector 84 nearby</li><li>Hospitals and daily shopping within minutes</li></ul>
@@ -151,6 +154,26 @@ var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n&&n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});
 document.querySelectorAll('.gal-sec').forEach(function(g){var t=g.querySelector('.gallery');if(!t)return;var st=function(d){t.scrollBy({left:d*t.clientWidth*0.8,behavior:'smooth'})};g.querySelector('.gprev').addEventListener('click',function(){st(-1)});g.querySelector('.gnext').addEventListener('click',function(){st(1)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)})});
+
+(function(){
+var SB='https://rzkwgkkndqapqcevzqeq.supabase.co',K='sb_publishable_SJ_ZAG2ooLxxRC8aKsrQQQ_LNBsCqIq';
+var fmt=function(n){return '₹'+n.toLocaleString('en-IN')},cr=function(v){return v>=1e7?'₹'+(v/1e7).toFixed(2).replace(/0$/,'')+' Cr':'₹'+(v/1e5).toFixed(0)+' L'};
+var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+fetch(SB+'/rest/v1/website_content?select=slug,field,value',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+var pd=document.getElementById('pdata'),slug=pd?pd.dataset.slug:null;
+rows.forEach(function(r){
+if(r.slug==='site'&&r.field==='banner'){var b=document.getElementById('site-banner');if(b){b.textContent=r.value.text;b.hidden=false}}
+if(!slug||r.slug!==slug)return;
+if(r.field==='note'){var n=document.getElementById('pnote');n.innerHTML='<b>Latest update</b> '+esc(r.value.text);n.hidden=false}
+if(r.field==='rate'){var v=r.value;document.getElementById('now-rate').textContent=fmt(v.min)+(v.max>v.min?' – '+fmt(v.max):'')+' per sq ft';
+document.querySelector('#now-card .bdg').innerHTML='<span class="badge">BIG PROPERTIES market rate</span>';
+document.getElementById('now-note').textContent=v.note||'Current resale market rate, updated by BIG PROPERTIES.';
+if(pd.dataset.carpet!=='1')document.querySelectorAll('tr[data-size]').forEach(function(tr){var nums=(tr.dataset.size.match(/[0-9,]{3,}/g)||[]).map(function(x){return +x.replace(/,/g,'')}).filter(function(x){return x>=400});if(!nums.length)return;var lo=Math.min.apply(null,nums)*v.min,hi=Math.max.apply(null,nums)*v.max;tr.querySelector('.exp').textContent='≈ '+cr(lo)+(hi-lo>2e5?' – '+cr(hi).replace('₹',''):'')});}
+if(r.field==='rent'){var h='<h3 style="margin-top:34px">Monthly rent</h3><table class="cfg"><tbody>'+r.value.map(function(x){return '<tr><td><b>'+esc(x.bhk)+'</b></td><td>'+esc(x.amount)+' per month</td></tr>'}).join('')+'</tbody></table>';var t=document.getElementById('rent-t');if(t){t.outerHTML=h.replace('<h3 style="margin-top:34px">Monthly rent</h3>','');}else{var sl=document.getElementById('rent-slot');if(sl)sl.innerHTML=h}}
+});
+}).catch(function(){});
+})();
+
 var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 document.querySelectorAll('form[data-enquiry]').forEach(function(f){
 f.addEventListener('submit',function(e){e.preventDefault();
